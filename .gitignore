@@ -1,0 +1,114 @@
+# ===============================
+# OS & Editor junk
+# ===============================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+# ===============================
+# IDEs & Editors
+# ===============================
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ===============================
+# Python
+# ===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+ENV/
+pip-log.txt
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ===============================
+# Node.js
+# ===============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+package-lock.json
+
+# ===============================
+# Java
+# ===============================
+*.class
+*.jar
+*.war
+*.ear
+target/
+bin/
+
+# ===============================
+# Build / Dist
+# ===============================
+dist/
+build/
+out/
+
+# ===============================
+# AI / ML
+# ===============================
+*.h5
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.model
+models/
+checkpoints/
+
+# ===============================
+# Data files (usually large / private)
+# ===============================
+data/
+datasets/
+docs/
+tickets/
+*.csv
+*.tsv
+*.xlsx
+
+# ===============================
+# Secrets & configs
+# ===============================
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# ===============================
+# Logs & temp outputs
+# ===============================
+logs/
+*.log
+
+# ===============================
+# Reports & exports (optional)
+# Uncomment if you don't want to track them
+# ===============================
+# *.pdf
+# *.docx
+# *.pptx
+
+# ===============================
+# Misc
+# ===============================
+.cache/
+.tmp/
