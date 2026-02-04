@@ -14,15 +14,16 @@ export interface Session {
     transcript?: string;
     translation?: string;
     audio_ref?: string;
+    audio_output_ref?: string;
 }
 
-export const createSession = async (): Promise<Session> => {
-    const response = await client.post('/api/v1/sessions', {
-        source_lang: 'en',
-        target_lang: 'vi', // Default for demo
-        tone: 'casual'
+export const createSession = async (tone: string = "casual"): Promise<Session> => {
+    const res = await axios.post(`${API_URL}/sessions`, {
+        source_lang: "en",
+        target_lang: "es", // Hardcoded for MVP
+        tone: tone
     });
-    return response.data;
+    return res.data;
 };
 
 export const getSession = async (id: string): Promise<Session> => {

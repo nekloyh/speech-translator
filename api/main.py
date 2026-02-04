@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import sessions
+from routers import sessions, jobs
 
 app = FastAPI(
     title="V2V Translator API",
@@ -23,6 +23,7 @@ app.add_middleware(
 )
 
 app.include_router(sessions.router, prefix="/api/v1", tags=["sessions"])
+app.include_router(jobs.router, prefix="/api/v1", tags=["jobs"])
 
 @app.get("/health")
 async def health_check():
