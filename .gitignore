@@ -84,6 +84,8 @@ tickets/
 *.csv
 *.tsv
 *.xlsx
+*.md
+!README.md
 
 # ===============================
 # Secrets & configs
