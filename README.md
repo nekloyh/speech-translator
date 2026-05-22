@@ -2,7 +2,7 @@
 
 Voice-to-voice translation app: record or upload speech, transcribe it, translate the text, then generate speech in another language.
 
-Last reviewed: 2026-05-21.
+Last reviewed: 2026-05-22.
 
 ## Scope
 
@@ -78,12 +78,14 @@ Expected local URLs:
 
 ## Provider Strategy
 
-Start with the simplest working provider path, then keep local/offline providers as adapters behind the same pipeline interface.
+Adapters are selected per stage, not per pipeline. `ASR_PROVIDER`, `MT_PROVIDER`, and `TTS_PROVIDER` each pick from `openai | local | fake` independently, so the eventual migration to self-hosted models can swap one stage at a time.
 
-- **File mode (default, v1)**: 3-step OpenAI pipeline — `gpt-4o-mini-transcribe` → `gpt-5.4-mini` → `gpt-4o-mini-tts`.
-- **Live mode (optional, second milestone)**: single-call `gpt-realtime-translate` for browser mic → translated audio out, 70 input → 13 output languages.
-- **Local path**: faster-whisper for ASR, Ollama with `qwen3:8b` for translation, and a local TTS engine only after language/license validation.
+- **v1 default**: 3-step OpenAI file-mode pipeline — `gpt-4o-mini-transcribe` → `gpt-5.4-nano` → `gpt-4o-mini-tts`. Cheap-tier defaults; upgrade the translation model only if quality is the bottleneck.
+- **Local path (incremental)**: faster-whisper for ASR, Ollama with `qwen3:8b` for translation, local TTS only after per-language quality validation. Long-term destination is self-hosted / fine-tuned models.
+- **Languages**: tight v1 allow-list of hand-verified languages (en/es/fr/de/ja/zh). Vietnamese is deliberately deferred until a dedicated local TTS evaluation passes.
 
-See `TECHSTACK.md` for the full provider matrix, model selection rationale, and the **Vietnamese TTS quality risk** (the product's primary risk if Vietnamese is a target output language).
+See `TECHSTACK.md` for the full provider matrix, model defaults, and the audio-output TTL store design.
+
+Live mode (`gpt-realtime-translate`) is a possible future product, not a v1 milestone. It would be a separate ADR; the file-mode pipeline does not leave seams for it.
 
 Do not add persistence, authentication, or storage services until there is a concrete product need.
