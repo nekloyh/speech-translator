@@ -4,10 +4,9 @@ from speech_translator.audio.workspace import AudioStore
 from speech_translator.contracts import (
     PipelineAdapters,
     SUPPORTED_LANGUAGES,
-    VOICE_CHOICES,
     TranslateTextRequest,
 )
-from speech_translator.errors import StyleTooLong, UnsupportedLanguage, ValidationError
+from speech_translator.errors import StyleTooLong, UnsupportedLanguage
 from speech_translator.runner import run_text_pipeline
 
 from .schemas import (
@@ -48,8 +47,6 @@ async def translate_text(
         )
     if len(payload.style) > 200:
         raise StyleTooLong("Style hint exceeds 200 characters.")
-    if payload.voice not in VOICE_CHOICES:
-        raise ValidationError(f"Voice {payload.voice!r} is not supported. Supported: {VOICE_CHOICES}")
 
     pipeline_request = TranslateTextRequest(
         text=payload.text,

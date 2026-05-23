@@ -16,9 +16,15 @@ _LANGUAGE_NAMES: dict[str, str] = {
 
 
 class OpenAIMT:
+    provider = "openai"
+
     def __init__(self, settings: object, client: Any | None = None) -> None:
         self._settings = settings
         self._client = client
+
+    @property
+    def model(self) -> str:
+        return getattr(self._settings, "openai_translation_model", "")
 
     def _get_client(self) -> Any:
         if self._client is None:

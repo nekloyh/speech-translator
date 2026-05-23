@@ -11,6 +11,9 @@ _SILENCE_DURATION_SECONDS = 0.1
 
 
 class FakeTTS:
+    provider = "fake"
+    model = "fake"
+
     async def synthesize(
         self,
         text: str,

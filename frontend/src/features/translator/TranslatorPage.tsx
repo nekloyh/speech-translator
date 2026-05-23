@@ -4,9 +4,15 @@ import { submitTranslateAudio, submitTranslateText } from "./api";
 import { AudioInput } from "./components/AudioInput";
 import { LanguageControls, type SupportedLanguage } from "./components/LanguageControls";
 import { ResultPanel } from "./components/ResultPanel";
+import { StyleHint, STYLE_MAX } from "./components/StyleHint";
+import { VoiceSelect, type VoiceChoice } from "./components/VoiceSelect";
 
 type PageState = "idle" | "submitting" | "success" | "error";
 type InputMode = "text" | "audio";
+
+const ERROR_MESSAGES: Record<string, string> = {
+  STYLE_TOO_LONG: `Style hint must be ${STYLE_MAX} characters or fewer.`,
+};
 
 export function TranslatorPage() {
   const [mode, setMode] = useState<InputMode>("text");
@@ -14,6 +20,8 @@ export function TranslatorPage() {
   const [target, setTarget] = useState<SupportedLanguage>("es");
   const [text, setText] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const [style, setStyle] = useState("");
+  const [voice, setVoice] = useState<VoiceChoice>("default");
   const [pageState, setPageState] = useState<PageState>("idle");
   const [result, setResult] = useState<TranslateAudioResponse | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
@@ -23,6 +31,8 @@ export function TranslatorPage() {
 
   const switchMode = (nextMode: InputMode) => {
     setMode(nextMode);
+    setText("");
+    setFile(null);
     setPageState("idle");
     setError(null);
     setResult(null);
@@ -43,15 +53,15 @@ export function TranslatorPage() {
               text: text.trim(),
               source_language: source,
               target_language: target,
-              style: "",
-              voice: "default",
+              style,
+              voice,
             })
           : await submitTranslateAudio({
               file: file!,
               source_language: source,
               target_language: target,
-              style: "",
-              voice: "default",
+              style,
+              voice,
             });
       setResult(res);
       setPageState("success");
@@ -96,6 +106,14 @@ export function TranslatorPage() {
         />
 
         <div style={{ marginTop: "1rem" }}>
+          <VoiceSelect value={voice} onChange={setVoice} disabled={submitting} />
+        </div>
+
+        <div style={{ marginTop: "1rem" }}>
+          <StyleHint value={style} onChange={setStyle} disabled={submitting} />
+        </div>
+
+        <div style={{ marginTop: "1rem" }}>
           {mode === "text" ? (
             <textarea
               aria-label="Text to translate"
@@ -124,7 +142,13 @@ export function TranslatorPage() {
 
       {pageState === "error" && error && (
         <div role="alert" style={{ marginTop: "1rem", color: "red" }}>
-          <strong>{error.code}</strong>: {error.message}
+          {ERROR_MESSAGES[error.code] ? (
+            ERROR_MESSAGES[error.code]
+          ) : (
+            <>
+              <strong>{error.code}</strong>: {error.message}
+            </>
+          )}
           <br />
           <small>Request ID: {error.request_id}</small>
           <br />

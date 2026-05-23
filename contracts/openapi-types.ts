@@ -130,8 +130,11 @@ export interface components {
         TranscriptOut: {
             /** Text */
             text: string;
-            /** Source Language */
-            source_language: string;
+            /**
+             * Source Language
+             * @enum {string}
+             */
+            source_language: "en" | "es" | "fr" | "de" | "ja" | "zh";
             /** Duration Seconds */
             duration_seconds: number;
         };
@@ -173,8 +176,11 @@ export interface components {
         TranslationOut: {
             /** Text */
             text: string;
-            /** Target Language */
-            target_language: string;
+            /**
+             * Target Language
+             * @enum {string}
+             */
+            target_language: "en" | "es" | "fr" | "de" | "ja" | "zh";
         };
     };
     responses: never;

@@ -7,6 +7,7 @@ from ...errors import ProviderError
 
 
 class OpenAITTS:
+    provider = "openai"
     default_voice_per_language: dict[str, str] = {
         "en": "nova",
         "es": "nova",
@@ -19,6 +20,10 @@ class OpenAITTS:
     def __init__(self, settings: object, client: Any | None = None) -> None:
         self._settings = settings
         self._client = client
+
+    @property
+    def model(self) -> str:
+        return getattr(self._settings, "openai_tts_model", "")
 
     def _get_client(self) -> Any:
         if self._client is None:

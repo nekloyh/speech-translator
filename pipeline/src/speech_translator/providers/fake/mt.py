@@ -7,6 +7,9 @@ _FIXTURE_OVERRIDES: dict[str, dict[str, str]] = {
 
 
 class FakeMT:
+    provider = "fake"
+    model = "fake"
+
     async def translate(
         self,
         text: str,

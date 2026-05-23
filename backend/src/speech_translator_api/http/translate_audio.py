@@ -8,7 +8,7 @@ from speech_translator.contracts import (
     PipelineAdapters,
     SUPPORTED_LANGUAGES,
     TranslateAudioRequest,
-    VOICE_CHOICES,
+    VoiceChoice,
 )
 from speech_translator.runner import run_pipeline
 
@@ -40,7 +40,7 @@ async def translate_audio(
         str, Form(json_schema_extra={"enum": list(SUPPORTED_LANGUAGES)})
     ],
     style: Annotated[str, Form()] = "",
-    voice: Annotated[str, Form(json_schema_extra={"enum": list(VOICE_CHOICES)})] = "default",
+    voice: Annotated[VoiceChoice, Form()] = "default",
 ) -> TranslateAudioResponse:
     settings = request.app.state.settings
     audio_store: AudioStore = request.app.state.audio_store

@@ -1,17 +1,21 @@
 from pydantic import BaseModel, Field
 
-from speech_translator.contracts import SUPPORTED_LANGUAGES, VOICE_CHOICES
+from speech_translator.contracts import (
+    SUPPORTED_LANGUAGES,
+    SupportedLanguage,
+    VoiceChoice,
+)
 
 
 class TranscriptOut(BaseModel):
     text: str
-    source_language: str
+    source_language: SupportedLanguage
     duration_seconds: float
 
 
 class TranslationOut(BaseModel):
     text: str
-    target_language: str
+    target_language: SupportedLanguage
 
 
 class AudioOut(BaseModel):
@@ -33,7 +37,7 @@ class TranslateTextIn(BaseModel):
     source_language: str = Field(json_schema_extra={"enum": list(SUPPORTED_LANGUAGES)})
     target_language: str = Field(json_schema_extra={"enum": list(SUPPORTED_LANGUAGES)})
     style: str = ""
-    voice: str = Field("default", json_schema_extra={"enum": list(VOICE_CHOICES)})
+    voice: VoiceChoice = "default"
 
 
 class ErrorDetail(BaseModel):

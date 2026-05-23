@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3:8b"
     local_asr_model: str = "large-v3-turbo"
+    local_tts_engine: str = ""
 
     audio_workspace_dir: str = "/tmp/speech-translator-audio"
     audio_ttl_seconds: int = 1800

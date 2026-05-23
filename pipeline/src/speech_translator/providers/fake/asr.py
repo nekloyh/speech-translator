@@ -9,6 +9,9 @@ _FIXTURE_OVERRIDES: dict[str, str] = {
 
 
 class FakeASR:
+    provider = "fake"
+    model = "fake"
+
     async def transcribe(self, audio: bytes, source_language: SupportedLanguage) -> TranscriptResult:
         digest = hashlib.sha256(audio).hexdigest()
         text = _FIXTURE_OVERRIDES.get(digest, f"[fake transcript of {len(audio)} bytes in {source_language}]")

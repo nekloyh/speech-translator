@@ -27,6 +27,22 @@ test("text fixture → transcript Hello + translation Hola + audio element", asy
   expect(src).toMatch(/\/api\/v1\/audio\/.+/);
 });
 
+test("input mode switch clears stale text and audio state", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("domcontentloaded");
+
+  await page.getByLabel("Text to translate").fill("stale text");
+  await page.getByRole("tab", { name: "Audio" }).click();
+  await page.locator('input[type="file"]').setInputFiles(FIXTURE);
+  await expect(page.getByText("Selected: hello.wav")).toBeVisible();
+
+  await page.getByRole("tab", { name: "Text" }).click();
+  await expect(page.getByLabel("Text to translate")).toHaveValue("");
+
+  await page.getByRole("tab", { name: "Audio" }).click();
+  await expect(page.getByText("Selected: hello.wav")).toHaveCount(0);
+});
+
 test("upload fixture → transcript Hello + translation Hola + audio element", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("domcontentloaded");
