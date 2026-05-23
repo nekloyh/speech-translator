@@ -20,6 +20,14 @@ class TranslateAudioRequest(BaseModel):
     voice: VoiceChoice = "default"
 
 
+class TranslateTextRequest(BaseModel):
+    text: str
+    source_language: SupportedLanguage
+    target_language: SupportedLanguage
+    style: str = Field("", max_length=200)
+    voice: VoiceChoice = "default"
+
+
 class TranscriptResult(BaseModel):
     text: str
     source_language: SupportedLanguage

@@ -4,10 +4,11 @@ from speech_translator.contracts import (
     PipelineAdapters,
     TranscriptResult,
     TranslateAudioRequest,
+    TranslateTextRequest,
     TranslationResult,
 )
 from speech_translator.errors import ProviderError
-from speech_translator.runner import run_pipeline
+from speech_translator.runner import run_pipeline, run_text_pipeline
 
 
 class SpyASR:
@@ -59,6 +60,17 @@ def _request(**kwargs) -> TranslateAudioRequest:
     return TranslateAudioRequest(**{**defaults, **kwargs})
 
 
+def _text_request(**kwargs) -> TranslateTextRequest:
+    defaults = {
+        "text": "hello",
+        "source_language": "en",
+        "target_language": "es",
+        "style": "",
+        "voice": "default",
+    }
+    return TranslateTextRequest(**{**defaults, **kwargs})
+
+
 async def test_happy_path_chains_stages():
     asr, mt, tts = SpyASR("hello"), SpyMT("hola"), SpyTTS()
     adapters = PipelineAdapters(asr=asr, mt=mt, tts=tts)
@@ -103,3 +115,29 @@ async def test_tts_failure_raises_provider_error():
     adapters = PipelineAdapters(asr=SpyASR(), mt=SpyMT(), tts=BrokenTTS())
     with pytest.raises(ProviderError, match="TTS stage failed"):
         await run_pipeline(adapters, _request(), b"x")
+
+
+async def test_text_pipeline_skips_asr_and_chains_mt_to_tts():
+    mt, tts = SpyMT("hola"), SpyTTS()
+    adapters = PipelineAdapters(asr=BrokenASR(), mt=mt, tts=tts)
+
+    result = await run_text_pipeline(adapters, _text_request(style="casual"))
+
+    assert result.transcript.text == "hello"
+    assert result.transcript.duration_seconds == 0.0
+    assert result.translation.text == "hola"
+    assert tts.received_text == "hola"
+    assert mt.received_style == "casual"
+    assert tts.received_style == "casual"
+
+
+async def test_text_pipeline_mt_failure_raises_provider_error():
+    adapters = PipelineAdapters(asr=BrokenASR(), mt=BrokenMT(), tts=SpyTTS())
+    with pytest.raises(ProviderError, match="Translation stage failed"):
+        await run_text_pipeline(adapters, _text_request())
+
+
+async def test_text_pipeline_tts_failure_raises_provider_error():
+    adapters = PipelineAdapters(asr=BrokenASR(), mt=SpyMT(), tts=BrokenTTS())
+    with pytest.raises(ProviderError, match="TTS stage failed"):
+        await run_text_pipeline(adapters, _text_request())

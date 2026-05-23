@@ -1,32 +1,58 @@
 import { useState } from "react";
 import type { ApiError, TranslateAudioResponse } from "./api";
-import { submitTranslate } from "./api";
+import { submitTranslateAudio, submitTranslateText } from "./api";
 import { AudioInput } from "./components/AudioInput";
 import { LanguageControls, type SupportedLanguage } from "./components/LanguageControls";
 import { ResultPanel } from "./components/ResultPanel";
 
 type PageState = "idle" | "submitting" | "success" | "error";
+type InputMode = "text" | "audio";
 
 export function TranslatorPage() {
+  const [mode, setMode] = useState<InputMode>("text");
   const [source, setSource] = useState<SupportedLanguage>("en");
   const [target, setTarget] = useState<SupportedLanguage>("es");
+  const [text, setText] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [pageState, setPageState] = useState<PageState>("idle");
   const [result, setResult] = useState<TranslateAudioResponse | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
 
   const submitting = pageState === "submitting";
+  const canSubmit = mode === "text" ? text.trim().length > 0 : file !== null;
+
+  const switchMode = (nextMode: InputMode) => {
+    setMode(nextMode);
+    setPageState("idle");
+    setError(null);
+    setResult(null);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file) return;
+    if (!canSubmit) return;
 
     setPageState("submitting");
     setError(null);
     setResult(null);
 
     try {
-      const res = await submitTranslate({ file, source_language: source, target_language: target });
+      const res =
+        mode === "text"
+          ? await submitTranslateText({
+              text: text.trim(),
+              source_language: source,
+              target_language: target,
+              style: "",
+              voice: "default",
+            })
+          : await submitTranslateAudio({
+              file: file!,
+              source_language: source,
+              target_language: target,
+              style: "",
+              voice: "default",
+            });
       setResult(res);
       setPageState("success");
     } catch (err) {
@@ -40,6 +66,27 @@ export function TranslatorPage() {
       <h1>Speech Translator</h1>
 
       <form onSubmit={handleSubmit}>
+        <div role="tablist" aria-label="Input mode" style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "text"}
+            onClick={() => switchMode("text")}
+            disabled={submitting}
+          >
+            Text
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "audio"}
+            onClick={() => switchMode("audio")}
+            disabled={submitting}
+          >
+            Audio
+          </button>
+        </div>
+
         <LanguageControls
           source={source}
           target={target}
@@ -49,12 +96,25 @@ export function TranslatorPage() {
         />
 
         <div style={{ marginTop: "1rem" }}>
-          <AudioInput onFile={setFile} disabled={submitting} />
-          {file && <p>Selected: {file.name}</p>}
+          {mode === "text" ? (
+            <textarea
+              aria-label="Text to translate"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              disabled={submitting}
+              rows={6}
+              style={{ width: "100%", resize: "vertical" }}
+            />
+          ) : (
+            <>
+              <AudioInput onFile={setFile} disabled={submitting} />
+              {file && <p>Selected: {file.name}</p>}
+            </>
+          )}
         </div>
 
         <div style={{ marginTop: "1rem" }}>
-          <button type="submit" disabled={submitting || !file}>
+          <button type="submit" disabled={submitting || !canSubmit}>
             {submitting ? "Translating…" : "Translate"}
           </button>
         </div>

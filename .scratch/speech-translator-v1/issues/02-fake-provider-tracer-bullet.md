@@ -41,7 +41,7 @@ Frontend:
 
 - `frontend/src/features/translator/api.ts` — two hand-written `fetch` functions: `submitTranslate(file, params): Promise<TranslateAudioResponse>` and (if needed) `fetchAudio(url)`. Imports types from `contracts/openapi-types.ts`. Throws a typed error when the response status is non-2xx by reading the envelope.
 - `frontend/src/features/translator/components/LanguageControls.tsx` — two `<select>` elements driven by the OpenAPI-generated enum, not a hand-maintained list.
-- `frontend/src/features/translator/components/AudioInput.tsx` — `<input type="file" accept="audio/*">` for this slice. Microphone recording comes in issue 04.
+- `frontend/src/features/translator/components/AudioInput.tsx` — `<input type="file" accept="audio/*">` for this slice. Microphone recording is deferred beyond issue 04.
 - `frontend/src/features/translator/components/ResultPanel.tsx` — renders `transcript.text`, `translation.text`, and an `<audio src={audio.url}>` once a result is in state.
 - `frontend/src/features/translator/components/PlaybackControls.tsx` — minimal play/pause if browser-native controls are insufficient; otherwise rely on `<audio controls>`.
 - `frontend/src/features/translator/TranslatorPage.tsx` — composes the components, manages `idle | submitting | success | error` state, surfaces error envelope messages keyed by `code`.

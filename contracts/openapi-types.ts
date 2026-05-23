@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/translate-text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Translate Text */
+        post: operations["translate_text_api_v1_translate_text_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/audio/{file_id}": {
         parameters: {
             query?: never;
@@ -126,6 +143,32 @@ export interface components {
             translation: components["schemas"]["TranslationOut"];
             audio: components["schemas"]["AudioOut"];
         };
+        /** TranslateTextIn */
+        TranslateTextIn: {
+            /** Text */
+            text: string;
+            /**
+             * Source Language
+             * @enum {string}
+             */
+            source_language: "en" | "es" | "fr" | "de" | "ja" | "zh";
+            /**
+             * Target Language
+             * @enum {string}
+             */
+            target_language: "en" | "es" | "fr" | "de" | "ja" | "zh";
+            /**
+             * Style
+             * @default
+             */
+            style: string;
+            /**
+             * Voice
+             * @default default
+             * @enum {string}
+             */
+            voice: "default" | "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
+        };
         /** TranslationOut */
         TranslationOut: {
             /** Text */
@@ -206,6 +249,57 @@ export interface operations {
             };
             /** @description Unsupported Media Type */
             415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    translate_text_api_v1_translate_text_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranslateTextIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslateAudioResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

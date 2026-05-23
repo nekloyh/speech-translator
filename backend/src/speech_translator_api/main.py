@@ -15,6 +15,7 @@ from speech_translator.providers.registry import build_adapters_from_env
 
 from .http.audio_store import router as audio_router
 from .http.translate_audio import router as translate_router
+from .http.translate_text import router as translate_text_router
 from .settings import Settings
 
 _settings = Settings()
@@ -100,4 +101,5 @@ async def health() -> dict:
 
 
 app.include_router(translate_router)
+app.include_router(translate_text_router)
 app.include_router(audio_router)

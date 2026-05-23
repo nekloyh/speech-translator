@@ -1,6 +1,6 @@
 # Speech Translator
 
-Voice-to-voice translation app: record or upload speech, transcribe it, translate the text, then generate speech in another language.
+Speech translation app: type text by default, or upload speech for transcription, translation, and generated speech in another language.
 
 Last reviewed: 2026-05-22.
 

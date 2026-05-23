@@ -4,5 +4,5 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 uv sync
-cd frontend && npm install && cd ..
 [ -f .env ] || cp .env.example .env
+(cd frontend && npm install)

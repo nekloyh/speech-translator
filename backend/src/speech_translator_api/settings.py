@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     openai_transcribe_model: str = "gpt-4o-mini-transcribe"
     openai_translation_model: str = "gpt-5.4-nano"
     openai_tts_model: str = "gpt-4o-mini-tts"
-    openai_tts_default_voice: str = "alloy"
+    openai_tts_default_voice: str = ""
 
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3:8b"

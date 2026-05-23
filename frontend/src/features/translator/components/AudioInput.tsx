@@ -5,7 +5,7 @@ interface Props {
   disabled?: boolean;
 }
 
-const ACCEPT = ".flac,.mp3,.mp4,.mpeg,.mpga,.m4a,.ogg,.wav,.webm";
+const ACCEPT = "audio/*";
 
 export function AudioInput({ onFile, disabled }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -33,7 +33,7 @@ export function AudioInput({ onFile, disabled }: Props) {
         aria-label="Audio file"
       />
       <small style={{ display: "block", color: "#666" }}>
-        Accepted: {ACCEPT}
+        Accepted: audio files
       </small>
     </div>
   );

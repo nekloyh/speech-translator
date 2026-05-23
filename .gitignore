@@ -88,8 +88,8 @@ docs/agents/
 *.tsv
 *.xlsx
 AGENTS.md
-IMPLEMENTATION_PROMPT.md
-TECHSTACK.md
+docs/IMPLEMENTATION_PROMPT.md
+docs/TECHSTACK.md
 
 # Test audio fixtures are intentional repository assets.
 !pipeline/tests/fixtures/
